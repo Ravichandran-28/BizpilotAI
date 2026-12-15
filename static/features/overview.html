@@ -1,0 +1,29 @@
+<div id="tab-overview" class="tab-pane space-y-8 max-w-6xl mx-auto">
+    <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-sky-600 rounded-3xl p-8 text-white shadow-xl shadow-blue-600/10 relative overflow-hidden border border-white/10">
+        <div class="relative z-10 max-w-2xl space-y-3">
+            <span class="px-3 py-1 rounded-full bg-white/20 text-white font-semibold text-xs uppercase tracking-wider backdrop-blur-md">Instant Executive Intelligence</span>
+            <h1 class="text-3xl font-extrabold font-heading leading-tight">BizPilot AI</h1>
+            <p class="text-blue-100 text-sm leading-relaxed">Upload your dataset and get instant insights, visualizations, reports, and AI-powered recommendations in seconds. No manual charting required.</p>
+        </div>
+        <i class="fa-solid fa-brain text-white/10 text-9xl absolute -right-4 -bottom-8 pointer-events-none"></i>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-slate-200 p-8 card-shadow space-y-6">
+        <div class="text-center max-w-md mx-auto space-y-2">
+            <h3 class="font-heading font-bold text-xl text-slate-900">Upload Dataset</h3>
+            <p class="text-xs text-slate-500">Drag &amp; drop your file below or browse to get started</p>
+        </div>
+        <div id="drop-zone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" class="border-2 border-dashed border-slate-300 hover:border-blue-500 rounded-2xl p-10 text-center transition-all bg-slate-50/50 flex flex-col items-center justify-center gap-4 cursor-pointer">
+            <input type="file" id="file-input" accept=".csv, .xlsx, .xls" class="hidden" onchange="handleFileSelect(event)">
+            <div class="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-3xl shadow-sm"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+            <div class="space-y-1"><p class="text-sm font-bold text-slate-800">Drag and drop your dataset file here</p><p class="text-xs text-slate-500">Supported formats: <span class="font-semibold text-blue-600">CSV, XLSX, XLS</span> (Max size 50MB)</p></div>
+            <button onclick="document.getElementById('file-input').click()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-600/20 transition-all flex items-center gap-2"><i class="fa-solid fa-folder-open"></i> Upload Dataset</button>
+        </div>
+        <div id="upload-status-card" class="soft-panel rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center font-bold text-xl"><i class="fa-solid fa-file-arrow-up"></i></div><div><div class="flex items-center gap-2"><h4 id="uploaded-file-name" class="font-bold text-sm text-slate-900">No dataset uploaded</h4><span id="uploaded-file-status" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-600 uppercase">Waiting for upload</span></div><p id="uploaded-file-size" class="text-xs text-slate-500">Upload a CSV or Excel file to begin analysis</p></div></div>
+            <button onclick="runDatasetAnalysis()" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-lg shadow-blue-600/25 transition-all flex items-center gap-2 w-full sm:w-auto justify-center"><i class="fa-solid fa-bolt"></i> Analyze Dataset</button>
+        </div>
+    </div>
+    <div class="space-y-4"><h3 class="font-heading font-bold text-lg text-slate-900 flex items-center gap-2"><i class="fa-solid fa-list-check text-blue-600"></i> Dataset Profile &amp; Metrics</h3><div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4" id="overview-metrics-grid"></div></div>
+    <div class="bg-white rounded-3xl border border-slate-200 p-6 card-shadow space-y-4"><div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"><div><h3 class="font-heading font-bold text-base text-slate-900">Data Preview</h3><p class="text-xs text-slate-500">First 15 sample records from uploaded dataset</p></div><div class="relative w-full sm:w-64"><i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i><input type="text" id="preview-search" onkeyup="filterPreviewTable()" placeholder="Search preview..." class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-blue-500"></div></div><div class="overflow-x-auto border border-slate-100 rounded-xl custom-scrollbar max-h-80"><table class="w-full text-left text-xs text-slate-700"><thead class="bg-slate-100 text-slate-600 font-bold sticky top-0 border-b border-slate-200" id="preview-table-head"></thead><tbody class="divide-y divide-slate-100" id="preview-table-body"></tbody></table></div></div>
+</div>
